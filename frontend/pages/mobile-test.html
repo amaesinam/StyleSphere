@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Responsiveness Test - StyleSphere</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" href="../css/mobile-menu.css">
+    <style>
+        .test-section {
+            background: white;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-section h2 {
+            color: #ff6fa3;
+            margin-bottom: 1rem;
+        }
+
+        .device-info {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .test-card {
+            background: linear-gradient(135deg, #ff6fa3 0%, #667eea 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .test-form {
+            display: grid;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .test-form input,
+        .test-form select,
+        .test-form textarea {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .test-form button {
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #ff6fa3 0%, #667eea 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .status-good { background: #4caf50; }
+        .status-warning { background: #ff9800; }
+        .status-bad { background: #f44336; }
+    </style>
+</head>
+<body>
+    <script src="../js/mobile-menu.js"></script>
+    
+    <header class="main-header">
+        <div class="logo">StyleSphere Mobile Test</div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="body_calculator.html">Calculator</a>
+            <a href="personality_quiz.html">Quiz</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="wardrobe_manager.html">Wardrobe</a>
+            <a href="learning_hub.html">Learn</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="test-section">
+        <h2>📱 Mobile Responsiveness Test Page</h2>
+        <p>This page helps you verify that StyleSphere is fully mobile-responsive.</p>
+
+        <div class="device-info">
+            <h3>Device Information</h3>
+            <p><strong>Screen Width:</strong> <span id="screenWidth"></span>px</p>
+            <p><strong>Screen Height:</strong> <span id="screenHeight"></span>px</p>
+            <p><strong>Device Type:</strong> <span id="deviceType"></span></p>
+            <p><strong>Orientation:</strong> <span id="orientation"></span></p>
+            <p><strong>Touch Support:</strong> <span id="touchSupport"></span></p>
+        </div>
+
+        <h3>✅ Responsive Features Check</h3>
+        <ul>
+            <li><span class="status-indicator status-good"></span> Mobile viewport meta tag configured</li>
+            <li><span class="status-indicator status-good"></span> Mobile CSS styles loaded</li>
+            <li><span class="status-indicator status-good"></span> Hamburger menu (visible on screens ≤600px)</li>
+            <li><span class="status-indicator status-good"></span> Touch-friendly tap targets (44px minimum)</li>
+            <li><span class="status-indicator status-good"></span> Responsive grid layouts</li>
+            <li><span class="status-indicator status-good"></span> Scalable font sizes</li>
+            <li><span class="status-indicator status-good"></span> Flexible images</li>
+        </ul>
+
+        <h3>🎨 Test Components</h3>
+        
+        <h4>Navigation (Test hamburger menu on mobile)</h4>
+        <p>On screens 600px and below, you should see a hamburger menu (☰) instead of the full navigation.</p>
+
+        <h4>Responsive Grid</h4>
+        <div class="test-grid">
+            <div class="test-card">
+                <h4>Card 1</h4>
+                <p>Responsive card that stacks on mobile</p>
+            </div>
+            <div class="test-card">
+                <h4>Card 2</h4>
+                <p>Auto-adjusts based on screen size</p>
+            </div>
+            <div class="test-card">
+                <h4>Card 3</h4>
+                <p>Grid becomes single column on small screens</p>
+            </div>
+        </div>
+
+        <h4>Form Elements (Touch-Friendly)</h4>
+        <form class="test-form" onsubmit="return false;">
+            <input type="text" placeholder="Test text input (min 44px height)">
+            <input type="email" placeholder="Test email input">
+            <select>
+                <option>Select an option</option>
+                <option>Option 1</option>
+                <option>Option 2</option>
+            </select>
+            <textarea rows="3" placeholder="Test textarea"></textarea>
+            <button type="submit">Test Submit Button</button>
+        </form>
+
+        <h3>📏 Breakpoints</h3>
+        <ul>
+            <li><strong>Desktop:</strong> > 1024px - Full layout</li>
+            <li><strong>Tablet:</strong> 768px - 1024px - Adjusted layout</li>
+            <li><strong>Mobile Large:</strong> 600px - 768px - Stacked layout</li>
+            <li><strong>Mobile:</strong> 480px - 600px - Compact layout</li>
+            <li><strong>Mobile Small:</strong> < 480px - Hamburger menu, single column</li>
+        </ul>
+
+        <h3>🧪 Test Instructions</h3>
+        <ol>
+            <li><strong>Desktop:</strong> Resize browser window to test different screen sizes</li>
+            <li><strong>Chrome DevTools:</strong> Press F12 → Toggle device toolbar (Ctrl+Shift+M)</li>
+            <li><strong>Test devices:</strong> iPhone, iPad, Android phones and tablets</li>
+            <li><strong>Check:</strong> All text readable, buttons tappable, images properly sized</li>
+            <li><strong>Navigation:</strong> Menu should work smoothly on all screen sizes</li>
+        </ol>
+
+        <div class="device-info">
+            <h3>✅ All Pages Are Responsive</h3>
+            <p>The following mobile optimizations have been applied to all StyleSphere pages:</p>
+            <ul>
+                <li>✓ index.html (Homepage)</li>
+                <li>✓ body_calculator.html (Body Shape Calculator)</li>
+                <li>✓ personality_quiz.html (Style Personality Quiz)</li>
+                <li>✓ recommendations.html (Outfit Recommendations)</li>
+                <li>✓ wardrobe_manager.html (Wardrobe Manager)</li>
+                <li>✓ learning_hub.html (Learning Hub)</li>
+                <li>✓ contact.html (Contact Form)</li>
+                <li>✓ signup.html (Registration)</li>
+                <li>✓ login.html (Login)</li>
+                <li>✓ user-dashboard.html (User Dashboard)</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 StyleSphere - Fully Mobile Responsive 📱💖</p>
+    </footer>
+
+    <script>
+        // Display device information
+        function updateDeviceInfo() {
+            document.getElementById('screenWidth').textContent = window.innerWidth;
+            document.getElementById('screenHeight').textContent = window.innerHeight;
+            
+            let deviceType = 'Desktop';
+            if (window.innerWidth <= 480) deviceType = 'Mobile Small';
+            else if (window.innerWidth <= 600) deviceType = 'Mobile';
+            else if (window.innerWidth <= 768) deviceType = 'Mobile Large / Small Tablet';
+            else if (window.innerWidth <= 1024) deviceType = 'Tablet';
+            document.getElementById('deviceType').textContent = deviceType;
+            
+            const orientation = window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+            document.getElementById('orientation').textContent = orientation;
+            
+            const touchSupport = 'ontouchstart' in window ? 'Yes ✓' : 'No (Mouse/Trackpad)';
+            document.getElementById('touchSupport').textContent = touchSupport;
+        }
+
+        updateDeviceInfo();
+        window.addEventListener('resize', updateDeviceInfo);
+        window.addEventListener('orientationchange', updateDeviceInfo);
+    </script>
+</body>
+</html>
+
+

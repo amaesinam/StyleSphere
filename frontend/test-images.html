@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Path Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { margin: 20px 0; padding: 10px; border: 1px solid #ccc; }
+        img { max-width: 200px; margin: 10px 0; }
+        .error { color: red; }
+        .success { color: green; }
+        a { display: inline-block; margin: 10px 0; padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Testing Image Paths</h1>
+    
+    <div class="test">
+        <h2>Test 1: Relative Path (../images/HG_Option_1.png)</h2>
+        <img src="../images/HG_Option_1.png" alt="Test 1" 
+             onload="this.nextElementSibling.textContent='✓ LOADED'; this.nextElementSibling.className='success'" 
+             onerror="this.nextElementSibling.textContent='✗ FAILED'; this.nextElementSibling.className='error'">
+        <div class="success">Loading...</div>
+    </div>
+
+    <div class="test">
+        <h2>Test 2: Absolute Path (/stylesphere/frontend/images/HG_Option_1.png)</h2>
+        <img src="/stylesphere/frontend/images/HG_Option_1.png" alt="Test 2"
+             onload="this.nextElementSibling.textContent='✓ LOADED'; this.nextElementSibling.className='success'"
+             onerror="this.nextElementSibling.textContent='✗ FAILED'; this.nextElementSibling.className='error'">
+        <div class="success">Loading...</div>
+    </div>
+
+    <div class="test">
+        <h2>Current Location</h2>
+        <p id="location"></p>
+    </div>
+
+    <div class="test">
+        <h2>Go to Showcase</h2>
+        <p>Set body shape and navigate to the showcase:</p>
+        <button onclick="testShowcase('Hourglass')">Test Hourglass</button>
+        <button onclick="testShowcase('Pear')">Test Pear</button>
+        <button onclick="testShowcase('Inverted Triangle')">Test Inverted Triangle</button>
+        <button onclick="testShowcase('Rectangle')">Test Rectangle</button>
+        <button onclick="testShowcase('Apple')">Test Apple</button>
+    </div>
+
+    <script>
+        document.getElementById('location').textContent = window.location.href;
+        
+        function testShowcase(shape) {
+            localStorage.setItem('bodyShape', shape);
+            window.location.href = '/frontend/pages/style_showcase.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My StyleSphere - Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user-dashboard.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" href="../css/mobile-menu.css">
+</head>
+<body class="user-dashboard-body">
+    <!-- Top Navigation Bar -->
+    <nav class="user-nav-bar">
+        <div class="nav-wrapper">
+            <!-- Logo -->
+            <div class="nav-logo-section">
+                <img src="../images/logo.png" alt="StyleSphere" class="nav-logo">
+                <span class="nav-brand">StyleSphere</span>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#profile" class="nav-link" data-section="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="#quiz" class="nav-link" data-section="quiz">
+                    <span class="nav-icon">🎭</span>
+                    <span>Take Quiz</span>
+                </a>
+                <a href="#recommendations" class="nav-link" data-section="recommendations">
+                    <span class="nav-icon">✨</span>
+                    <span>Recommendations</span>
+                </a>
+                <a href="#wardrobe" class="nav-link" data-section="wardrobe">
+                    <span class="nav-icon">👗</span>
+                    <span>Wardrobe</span>
+                </a>
+                <a href="#connect" class="nav-link" data-section="connect">
+                    <span class="nav-icon">🛍️</span>
+                    <span>Connect</span>
+                </a>
+            </div>
+
+            <!-- User Menu -->
+            <div class="nav-user-menu">
+                <div class="user-info">
+                    <span class="user-name" id="navUserName">Welcome!</span>
+                </div>
+                <button class="btn-logout-nav" id="logoutNavBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="user-main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="content-section active">
+            <div class="dashboard-hero">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1>Welcome back, <span id="userNameDisplay">Stylista</span>! 💖</h1>
+                    <p>Let's discover your perfect style today</p>
+                </div>
+            </div>
+
+            <div class="container">
+                <!-- Quick Stats -->
+                <section class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📐</div>
+                        <h3>Your Body Shape</h3>
+                        <p class="stat-value" id="statBodyShape">Not set</p>
+                        <small>Complete your profile to get started</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎭</div>
+                        <h3>Style Personality</h3>
+                        <p class="stat-value" id="statPersonality">Not set</p>
+                        <small>Take the quiz to discover</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✨</div>
+                        <h3>Recommendations</h3>
+                        <p class="stat-value" id="statRecommendations">0</p>
+                        <small>Personalized outfits for you</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <h3>Saved Items</h3>
+                        <p class="stat-value" id="statSaved">0</p>
+                        <small>Your favorite styles</small>
+                    </div>
+                </section>
+
+                <!-- Main Actions Grid -->
+                <section class="main-actions">
+                    <h2>Your Style Journey</h2>
+                    <div class="actions-grid">
+                        <!-- Complete Profile -->
+                        <div class="action-card gradient-1">
+                            <div class="action-header">
+                                <span class="action-icon">👤</span>
+                                <span class="action-badge">Step 1</span>
+                            </div>
+                            <h3>Complete Your Profile</h3>
+                            <p>Tell us about your body shape, measurements, and preferences</p>
+                            <div class="action-features">
+                                <span>📐 Body measurements</span>
+                                <span>🎨 Color preferences</span>
+                                <span>💰 Budget range</span>
+                            </div>
+                            <a href="#profile" class="btn btn-action" onclick="switchSection('profile')">Complete Profile</a>
+                        </div>
+
+                        <!-- Take Quiz -->
+                        <div class="action-card gradient-2">
+                            <div class="action-header">
+                                <span class="action-icon">🎭</span>
+                                <span class="action-badge">Step 2</span>
+                            </div>
+                            <h3>Discover Your Style</h3>
+                            <p>Fun personality quiz to find your style vibe in just 5 minutes!</p>
+                            <div class="action-features">
+                                <span>⚡ Quick questions</span>
+                                <span>🎨 Instant results</span>
+                                <span>💡 Style insights</span>
+                            </div>
+                            <a href="#quiz" class="btn btn-action" onclick="switchSection('quiz')">Take Quiz</a>
+                        </div>
+
+                        <!-- Get Recommendations -->
+                        <div class="action-card gradient-3">
+                            <div class="action-header">
+                                <span class="action-icon">✨</span>
+                                <span class="action-badge">Step 3</span>
+                            </div>
+                            <h3>Get Recommendations</h3>
+                            <p>Personalized outfit suggestions based on your body shape & style</p>
+                            <div class="action-features">
+                                <span>👗 Outfit ideas</span>
+                                <span>🎯 Expert tips</span>
+                                <span>📸 Style inspiration</span>
+                            </div>
+                            <a href="#recommendations" class="btn btn-action" onclick="switchSection('recommendations')">View Recommendations</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Preview -->
+                <section class="features-preview">
+                    <h2>Explore More</h2>
+                    <div class="features-carousel">
+                        <div class="feature-item">
+                            <div class="feature-img">🛍️</div>
+                            <h4>Find Local Experts</h4>
+                            <p>Retailers, tailors & designers who specialize in your shape</p>
+                            <a href="#connect" onclick="switchSection('connect')">Connect →</a>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-img">🌍</div>
+                            <h4>Cultural Styles</h4>
+                            <p>Fashion wisdom from diverse cultures around the world</p>
+                            <a href="#cultural" onclick="switchSection('cultural')">Discover →</a>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-img">📚</div>
+                            <h4>Learning Hub</h4>
+                            <p>Fashion tips, color theory, and styling guides</p>
+                            <a href="#learning" onclick="switchSection('learning')">Learn →</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="content-section">
+            <div class="section-header">
+                <h2>Your Profile</h2>
+                <p>Complete your StyleSphere profile for personalized recommendations</p>
+            </div>
+
+            <div class="container">
+                <div class="profile-grid">
+                    <!-- Profile Form -->
+                    <div class="profile-form-wrapper">
+                        <form id="userProfileForm" class="profile-form">
+                            <div class="form-section">
+                                <h3>Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" placeholder="Your first name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" placeholder="Your last name">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Body Measurements</h3>
+                                <div class="measurement-selector">
+                                    <label>Select Your Body Shape</label>
+                                    <div class="shape-options">
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="hourglass">
+                                            <span class="shape-label">⌛ Hourglass</span>
+                                        </label>
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="pear">
+                                            <span class="shape-label">🍐 Pear</span>
+                                        </label>
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="apple">
+                                            <span class="shape-label">● Apple</span>
+                                        </label>
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="triangle">
+                                            <span class="shape-label">△ Triangle</span>
+                                        </label>
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="rectangle">
+                                            <span class="shape-label">▭ Rectangle</span>
+                                        </label>
+                                        <label class="shape-option">
+                                            <input type="radio" name="bodyShape" value="inverted-triangle">
+                                            <span class="shape-label">▲ Inverted Triangle</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bust">Bust (cm)</label>
+                                        <input type="number" id="bust" placeholder="e.g., 90" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="waist">Waist (cm)</label>
+                                        <input type="number" id="waist" placeholder="e.g., 70" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hips">Hips (cm)</label>
+                                        <input type="number" id="hips" placeholder="e.g., 95" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="height">Height (cm)</label>
+                                        <input type="number" id="height" placeholder="e.g., 170" min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="inseam">Inseam (cm)</label>
+                                        <input type="number" id="inseam" placeholder="e.g., 75" min="0">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Style Preferences</h3>
+                                <div class="form-group">
+                                    <label for="budgetRange">Budget Range</label>
+                                    <select id="budgetRange">
+                                        <option value="">Select your budget range</option>
+                                        <option value="budget">Budget-friendly (Under $50)</option>
+                                        <option value="moderate">Moderate ($50-$150)</option>
+                                        <option value="premium">Premium ($150-$500)</option>
+                                        <option value="luxury">Luxury ($500+)</option>
+                                    </select>
+                                </div>
+
+                                <label>Preferred Colors</label>
+                                <div class="color-picker">
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="black">
+                                        <span class="color-swatch" style="background-color: black;"></span>
+                                        Black
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="white">
+                                        <span class="color-swatch" style="background-color: white; border: 1px solid #ddd;"></span>
+                                        White
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="navy">
+                                        <span class="color-swatch" style="background-color: navy;"></span>
+                                        Navy
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="blush">
+                                        <span class="color-swatch" style="background-color: #ffb3d0;"></span>
+                                        Blush
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="gold">
+                                        <span class="color-swatch" style="background-color: #ffd700;"></span>
+                                        Gold
+                                    </label>
+                                    <label class="color-option">
+                                        <input type="checkbox" name="colors" value="jewel">
+                                        <span class="color-swatch" style="background-color: #4b0082;"></span>
+                                        Jewel
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit">Save Profile</button>
+                        </form>
+                    </div>
+
+                    <!-- Profile Preview -->
+                    <div class="profile-preview">
+                        <div class="preview-card">
+                            <h3>Your Style Profile</h3>
+                            <div class="preview-item">
+                                <span class="preview-label">Name</span>
+                                <span class="preview-value" id="previewName">Not set</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Body Shape</span>
+                                <span class="preview-value" id="previewShape">Not selected</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Height</span>
+                                <span class="preview-value" id="previewHeight">Not set</span>
+                            </div>
+                            <div class="preview-item">
+                                <span class="preview-label">Budget</span>
+                                <span class="preview-value" id="previewBudget">Not set</span>
+                            </div>
+                            <div class="preview-colors">
+                                <span class="preview-label">Preferred Colors</span>
+                                <div id="previewColorsList" class="colors-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="content-section">
+            <div class="section-header">
+                <h2>Discover Your Style Personality</h2>
+                <p>Answer a few fun questions to find your style vibe! 🎨</p>
+            </div>
+
+            <div class="container">
+                <div class="quiz-wrapper">
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <span id="progressText">Question 1 of 10</span>
+                    </div>
+
+                    <div id="quizContent" class="quiz-content">
+                        <!-- Quiz questions will be loaded here -->
+                    </div>
+
+                    <div class="quiz-actions">
+                        <button id="prevBtn" class="btn btn-secondary" style="display: none;">← Previous</button>
+                        <button id="nextBtn" class="btn btn-primary">Next →</button>
+                    </div>
+                </div>
+
+                <div id="quizResults" class="quiz-results" style="display: none;">
+                    <h3>Your Style Personality Is...</h3>
+                    <div id="resultsCard" class="results-card">
+                        <!-- Results will be displayed here -->
+                    </div>
+                    <button class="btn btn-primary" onclick="switchSection('recommendations')">View Recommendations Based on Your Style</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations-section" class="content-section">
+            <div class="section-header">
+                <h2>Your Style Recommendations</h2>
+                <p>Personalized outfit suggestions just for you ✨</p>
+            </div>
+
+            <div class="container">
+                <div class="recommendations-filters">
+                    <input type="text" id="filterSearch" placeholder="Search recommendations..." class="filter-input">
+                    <select id="filterOccasion" class="filter-select">
+                        <option value="">All Occasions</option>
+                        <option value="casual">Casual</option>
+                        <option value="work">Work</option>
+                        <option value="evening">Evening</option>
+                        <option value="weekend">Weekend</option>
+                    </select>
+                    <select id="filterSeason" class="filter-select">
+                        <option value="">All Seasons</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="fall">Fall</option>
+                        <option value="winter">Winter</option>
+                    </select>
+                </div>
+
+                <div id="recommendationsGrid" class="recommendations-grid">
+                    <!-- Recommendations will be loaded here -->
+                </div>
+
+                <div id="noRecommendations" class="empty-state" style="display: none;">
+                    <div class="empty-icon">✨</div>
+                    <h3>No recommendations yet</h3>
+                    <p>Complete your profile and take the quiz to get personalized recommendations</p>
+                    <button class="btn btn-primary" onclick="switchSection('profile')">Complete Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Hub Section -->
+        <section id="learning-section" class="content-section">
+            <div class="section-header">
+                <h2>Your Style, Clearly Defined.</h2>
+                <p>Fashion tips, color theory, and styling guides 📚</p>
+            </div>
+
+            <div class="container">
+                <div class="learning-hub-content" style="display: flex; align-items: center; gap: 40px; padding: 40px 20px;">
+                    <div class="learning-hub-text" style="flex: 2; background: rgba(255,255,255,0.98); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); padding: 40px 35px; font-size: 1.05em; line-height: 1.7; color: #333;">
+                        <p style="margin-bottom: 18px; color: #444;">Finding your personal style isn't just about clothes — it's about confidence, identity, and showing up as the best version of yourself. With trends changing every second and endless outfits online, it's easy to feel lost. StyleSphere helps cut through the noise by giving you clarity based on you — your body, your lifestyle, and your cultural roots.</p>
+                        <p style="margin-bottom: 18px; color: #444;">Your body shape, your style personality, and your color palette all work together to form a look that feels natural and intentional. Instead of copying trends, you learn what actually elevates your features and matches your vibe. And because culture influences fashion just as much as taste, StyleSphere blends global inspirations with African identity to keep your style authentic.</p>
+                        <p style="margin-bottom: 18px; color: #444;"><strong style="color: #ff6fa3;">The result?</strong> A wardrobe that finally makes sense — curated, confident, and uniquely yours. Style isn't about fitting in; it's about owning your space.</p>
+                    </div>
+                    <div class="learning-hub-image" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+                        <img src="../images/learnImage.png" alt="Learning Hub Illustration" style="max-width: 350px; width: 100%; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.12);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section id="connect-section" class="content-section">
+            <div class="section-header">
+                <h2>Connect with Local Experts</h2>
+                <p>Find retailers, tailors, designers, and stylists near you 🛍️</p>
+            </div>
+
+            <div class="container">
+                <!-- Search and Filters -->
+                <div class="connect-filters" style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <input type="text" id="filterLocation" placeholder="Enter your location (e.g., Accra, Lagos)..." class="filter-input" style="flex: 2; min-width: 250px; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        <select id="filterExpertType" class="filter-select" style="flex: 1; min-width: 150px; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="">All Types</option>
+                            <option value="retailer">Retailers</option>
+                            <option value="tailor">Tailors</option>
+                            <option value="designer">Designers</option>
+                            <option value="stylist">Stylists</option>
+                        </select>
+                        <button id="searchExpertsBtn" class="btn btn-primary" style="padding: 12px 30px; background: linear-gradient(135deg, #ff6fa3 0%, #667eea 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Search</button>
+                    </div>
+                </div>
+
+                <!-- Map Container -->
+                <div id="expertsMap" style="background: white; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); margin-bottom: 2rem; overflow: hidden; height: 500px; position: relative;">
+                    <div id="mapPlaceholder" style="width: 100%; height: 100%; background: linear-gradient(135deg, #e0e7ff 0%, #fbc2eb 100%); display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 2rem; text-align: center;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🗺️</div>
+                        <h3 style="color: #1a237e; margin: 0 0 1rem 0;">Interactive Map</h3>
+                        <p style="color: #666; max-width: 500px; margin: 0 0 1.5rem 0;">Enter your location above to find tailors, retailers, designers, and stylists near you. Click on markers to see details and contact information.</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <span style="font-size: 1.5rem;">📍</span>
+                                <span style="color: #333; font-weight: 600;">Tailors</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <span style="font-size: 1.5rem;">🏪</span>
+                                <span style="color: #333; font-weight: 600;">Retailers</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <span style="font-size: 1.5rem;">✨</span>
+                                <span style="color: #333; font-weight: 600;">Designers</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; background: white; padding: 0.5rem 1rem; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <span style="font-size: 1.5rem;">💇</span>
+                                <span style="color: #333; font-weight: 600;">Stylists</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experts List -->
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1a237e; margin: 0 0 1.5rem 0;">Local Experts Near You</h3>
+                    <div id="expertsGrid" class="experts-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                        <!-- Sample expert cards will be loaded here -->
+                    </div>
+
+                    <div id="noExperts" class="empty-state" style="text-align: center; padding: 3rem 1rem; color: #666;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔍</div>
+                        <h3 style="color: #1a237e;">No results yet</h3>
+                        <p>Enter your location and search to find local fashion experts</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wardrobe Section -->
+        <section id="wardrobe-section" class="content-section">
+            <div class="section-header">
+                <h2>My Wardrobe</h2>
+                <p>Upload and organize your clothes, get daily outfit suggestions 👗</p>
+            </div>
+
+            <div class="container">
+                <!-- Upload Section -->
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                    <h3 style="color: #1a237e; margin-top: 0;">Upload Your Clothes</h3>
+                    <form id="wardrobe-upload-form" enctype="multipart/form-data" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="file" id="wardrobe-clothes-upload" name="clothes[]" multiple accept="image/*" style="flex: 1; min-width: 250px; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                        <button type="submit" class="btn btn-primary" style="padding: 12px 30px; background: linear-gradient(135deg, #ff6fa3 0%, #667eea 100%); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">Upload</button>
+                    </form>
+                </div>
+
+                <!-- Wardrobe Gallery -->
+                <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+                    <h3 style="color: #1a237e; margin-top: 0;">Your Wardrobe</h3>
+                    <div id="wardrobe-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                        <!-- Uploaded clothes will appear here -->
+                        <p style="text-align:center; color:#666; grid-column: 1/-1;">No clothes uploaded yet. Start by adding your wardrobe items above!</p>
+                    </div>
+                </div>
+
+                <!-- Outfit Suggestion -->
+                <div style="background: linear-gradient(135deg, #f3f8ff 0%, #fbeff5 100%); padding: 2rem; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #1a237e; margin-top: 0;">What to Wear Today</h3>
+                    <div id="wardrobe-outfit-suggestion">
+                        <p style="text-align:center; color:#666;">Upload more items to get outfit suggestions!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="user-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 StyleSphere. Every body is beautiful 💖</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/api-client.js" defer></script>
+    <script src="../js/user-dashboard.js" defer></script>
+</body>
+</html>
+
+

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Shape Calculator - StyleSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" href="../css/mobile-menu.css">
+    <script defer src="../js/global-components.js"></script>
+    <script defer src="../js/calculator.js"></script>
+    <script defer src="../js/recommendations.js"></script>
+    <style>
+        /* Hero Section - Cute & Feminine */
+        .hero-calculator {
+            background: linear-gradient(135deg, #ffeef8 0%, #e8d5ff 50%, #d4e7ff 100%);
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-calculator::before {
+            content: '✨';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-calculator::after {
+            content: '💖';
+            position: absolute;
+            bottom: 15%;
+            right: 15%;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content-calc {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content-calc h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 50%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-content-calc h1::before {
+            content: '👗 ';
+        }
+
+        .hero-content-calc h1::after {
+            content: ' ✨';
+        }
+
+        .hero-content-calc p {
+            font-size: 1.2rem;
+            color: #6b46c1;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Container - Soft & Cute */
+        .container-calc {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fef5fb 100%);
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(255, 111, 163, 0.15), 0 5px 15px rgba(167, 139, 250, 0.1);
+            border: 2px solid rgba(255, 111, 163, 0.1);
+        }
+
+        .container-calc h2 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .container-calc h2::before {
+            content: '📏 ';
+        }
+
+        /* Form Styling - Cute & Modern */
+        form {
+            display: grid;
+            gap: 2rem;
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            font-weight: 700;
+            color: #6b46c1;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        input[type="url"],
+        select {
+            padding: 1rem 1.2rem;
+            border: 2px solid #f0d9ff;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9ff 100%);
+        }
+
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #ff6fa3;
+            box-shadow: 0 0 0 4px rgba(255, 111, 163, 0.15), 0 8px 25px rgba(255, 111, 163, 0.2);
+            transform: translateY(-2px);
+            background: #ffffff;
+        }
+
+        fieldset {
+            border: 3px solid #ffd6f0;
+            border-radius: 20px;
+            padding: 3rem 4rem 4rem 4rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fff5fc 100%);
+            position: relative;
+        }
+
+        fieldset::before {
+            content: '💕';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.5rem;
+            background: white;
+            padding: 0 10px;
+        }
+
+        legend {
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding: 0.5rem 2rem;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Buttons - Super Cute */
+        button.btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 50%, #667eea 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 111, 163, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button.btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button.btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button.btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(255, 111, 163, 0.45);
+        }
+
+        button.btn::after {
+            content: ' ✨';
+        }
+
+        /* Result Section - Dreamy */
+        .result-section {
+            background: linear-gradient(135deg, #fef5fb 0%, #f0e7ff 50%, #e7f0ff 100%);
+            padding: 3rem;
+            border-radius: 30px;
+            margin-top: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            border: 3px solid rgba(255, 111, 163, 0.2);
+            box-shadow: 0 15px 50px rgba(255, 111, 163, 0.15);
+        }
+
+        .result-info h3 {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .result-info h3::before {
+            content: '🌸 ';
+        }
+
+        .result {
+            font-size: 1.1rem;
+            color: #6b46c1;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .avatarArea {
+            text-align: center;
+            position: relative;
+        }
+
+        .avatarArea::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 2rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .avatarArea img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(167, 139, 250, 0.3);
+            border: 4px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Media Section - Playful */
+        .mediaLinks {
+            background: linear-gradient(135deg, #fff5fc 0%, #f5f3ff 100%);
+            padding: 2.5rem;
+            border-radius: 25px;
+            margin-top: 2.5rem;
+            border: 2px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .mediaLinks h3 {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .mediaLinks h3::before {
+            content: '📸 ';
+        }
+
+        #mediaPreview {
+            margin-top: 1.5rem;
+        }
+
+        /* Gallery Sections - Adorable */
+        .gallery-section, .outfit-gallery-section {
+            background: linear-gradient(135deg, #ffffff 0%, #fef9ff 100%);
+            padding: 3rem;
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(255, 111, 163, 0.12);
+            border: 2px solid rgba(255, 111, 163, 0.1);
+        }
+
+        .gallery-section h3, .outfit-gallery-section h3 {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+        }
+
+        .gallery-section h3::before {
+            content: '👗 ';
+        }
+
+        .outfit-gallery-section h3::before {
+            content: '✨ ';
+        }
+
+        .gallery-section p, .outfit-gallery-section p {
+            color: #a78bfa;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        /* Body Shape Gallery - Enhanced Cuteness */
+        .body-shape-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .shape-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fff9fd 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 3px solid #ffd6f0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(255, 111, 163, 0.12);
+            position: relative;
+        }
+
+        .shape-card::before {
+            content: '💖';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .shape-card:hover::before {
+            opacity: 1;
+        }
+
+        .shape-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff6fa3;
+            box-shadow: 0 20px 50px rgba(255, 111, 163, 0.3);
+        }
+
+        .shape-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #ffd6f0 0%, #e7d5ff 50%, #d5e7ff 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .shape-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .shape-card h4 {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.3rem;
+            margin: 0.8rem 0;
+            font-weight: 800;
+        }
+
+        .shape-card p {
+            color: #666;
+            font-size: 0.9rem;
+            text-align: left;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Outfit Gallery - Enhanced */
+        .outfit-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .outfit-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .outfit-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(255, 111, 163, 0.2);
+            border-color: #ff6fa3;
+        }
+
+        .outfit-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .outfit-card h4 {
+            color: #1a237e;
+            font-size: 1.1rem;
+            padding: 1rem 1rem 0.5rem;
+            margin: 0;
+        }
+
+        .outfit-card p {
+            color: #666;
+            font-size: 0.9rem;
+            padding: 0 1rem 1rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .hint {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-content-calc h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .container-calc {
+                margin: 2rem 1rem;
+                padding: 1.5rem;
+            }
+
+            .result-section {
+                grid-template-columns: 1fr;
+            }
+
+            .body-shape-gallery,
+            .outfit-gallery {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .shape-image {
+                height: 250px;
+            }
+
+            .outfit-card img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .main-nav {
+                gap: 0.5rem;
+            }
+
+            .main-nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content-calc h1 {
+                font-size: 1.5rem;
+            }
+
+            .container-calc {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .body-shape-gallery,
+            .outfit-gallery {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .shape-card h4,
+            .outfit-card h4 {
+                font-size: 0.95rem;
+            }
+
+            .shape-card p,
+            .outfit-card p {
+                font-size: 0.8rem;
+            }
+
+            .shape-image {
+                height: 150px;
+            }
+
+            .outfit-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script src="../js/mobile-menu.js"></script>
+    <header class="main-header">
+        <div class="logo">StyleSphere</div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="body_calculator.html">Calculator</a>
+            <a href="personality_quiz.html">Quiz</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="style_showcase.html">Style Showcase</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-secondary">Sign up</a>
+        </nav>
+    </header>
+    <section class="hero-calculator">
+        <div class="hero-content-calc">
+            <h1>Find Your Perfect Fit</h1>
+            <p>Enter your measurements to discover your body shape and unlock personalized style recommendations.</p>
+            <div class="hero-buttons">
+                <a class="btn btn-primary" href="#calculator-form">Start Calculating</a>
+                <a class="btn btn-secondary" href="personality_quiz.html">Take the Quiz</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container-calc" id="calculator-form">
+        <h2>Body Shape Calculator</h2>
+        <p>Enter measurements and choose units. If you enter centimeters, they will be converted to inches for classification (thresholds use inches).</p>
+
+        <form id="calcForm" onsubmit="event.preventDefault(); calculateBodyShape();">
+            <label>Units:
+                <select id="units">
+                    <option value="in">Inches</option>
+                    <option value="cm">Centimeters</option>
+                </select>
+            </label>
+
+            <label>Shoulder (in or cm): <input id="shoulder" type="number" step="0.1" required></label>
+            <label>Bust / Chest (optional): <input id="bust" type="number" step="0.1"></label>
+            <label>Waist: <input id="waist" type="number" step="0.1" required></label>
+            <label>Hips: <input id="hip" type="number" step="0.1" required></label>
+
+            <fieldset>
+                <legend>Optional info</legend>
+                <label>Height: <input id="height" type="number" step="0.1"></label>
+                <label>Weight: <input id="weight" type="number" step="0.1"></label>
+                <label>Gender: <input id="gender" type="text" placeholder="e.g. Female / Male / Non-binary"></label>
+                <label>Country: <input id="country" type="text" placeholder="e.g. United States"></label>
+            </fieldset>
+
+            <div style="display: flex; gap: 1rem;">
+                <button type="submit" class="btn">Calculate</button>
+                <button type="button" class="btn" onclick="clearResults()" style="background: linear-gradient(135deg, #667eea 0%, #ff6fa3 100%);">Clear</button>
+            </div>
+        </form>
+
+        <div class="result-section">
+            <div class="result-info">
+                <h3 id="result-title">Your Body Shape Result</h3>
+                <p id="result" class="result"></p>
+                <div id="recoText" class="reco-text"></div>
+                <p id="tailorLink" class="hint"></p>
+            </div>
+            <div class="avatarArea">
+                <img id="avatarImage" src="" alt="Body Shape Recommendation" style="display: none;">
+                <p class="hint">Recommended outfit preview.</p>
+            </div>
+        </div>
+
+        <section class="gallery-section">
+            <h3>👗 Body Shape Style Guide</h3>
+            <p>Visual examples of recommended styles for each body shape type:</p>
+            <div class="body-shape-gallery">
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/Hourglass.webp" alt="Hourglass Body Shape">
+                    </div>
+                    <h4>Hourglass</h4>
+                    <p>✓ Fitted silhouettes<br>✓ Wrap dresses<br>✓ Belted styles<br>✓ Curves hugging</p>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/pear.webp" alt="Pear Body Shape">
+                    </div>
+                    <h4>Pear</h4>
+                    <p>✓ A-line skirts<br>✓ Light tops<br>✓ Wide leg pants<br>✓ Balanced hips</p>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/apple.png" alt="Apple Body Shape">
+                    </div>
+                    <h4>Apple</h4>
+                    <p>✓ Empire waist<br>✓ Flowy tops<br>✓ Dark colors<br>✓ Vertical lines</p>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/rectangle.webp" alt="Rectangle Body Shape">
+                    </div>
+                    <h4>Rectangle</h4>
+                    <p>✓ Peplum tops<br>✓ Ruched fabric<br>✓ Pattern mixing<br>✓ Layering</p>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/inverted triangle.png" alt="Inverted Triangle">
+                    </div>
+                    <h4>Inverted Triangle</h4>
+                    <p>✓ Wide leg pants<br>✓ A-line skirts<br>✓ Light bottoms<br>✓ Minimal top detail</p>
+                </div>
+                <div class="shape-card">
+                    <div class="shape-image">
+                        <img src="../images/body_shape _types/Diamond.webp" alt="Diamond Body Shape">
+                    </div>
+                    <h4>Diamond</h4>
+                    <p>✓ V-necks<br>✓ Sleeveless<br>✓ Fitted shoulders<br>✓ Tapered legs</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="fabric-background" class="fabric-background"></div>
+
+    <footer>
+        <p>© 2025 StyleSphere. Every body is beautiful 💖</p>
+    </footer>
+</body>
+</html>
+
+
+

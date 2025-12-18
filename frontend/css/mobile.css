@@ -1,0 +1,881 @@
+/* ===== MOBILE RESPONSIVE STYLES FOR STYLESPHERE ===== */
+/* This file ensures all pages are mobile-friendly */
+
+/* Tablets and smaller desktops (1024px and below) */
+@media (max-width: 1024px) {
+    body {
+        font-size: 15px;
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    * {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .main-header {
+        padding: 12px 30px;
+        width: 100%;
+    }
+
+    .container,
+    .container-calc {
+        max-width: 95%;
+        padding: 15px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 2.8em;
+        word-wrap: break-word;
+    }
+
+    .feature-grid,
+    .hero-features {
+        gap: 20px;
+        width: 100%;
+    }
+}
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* Ensure no horizontal overflow */
+    .container,
+    .container-calc,
+    .hero-v2,
+    .hero-calc,
+    section,
+    main {
+        max-width: 100vw;
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    /* Header & Navigation */
+    .main-header {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 1rem !important;
+        gap: 1rem;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
+    }
+
+    .main-header .logo,
+    .logo {
+        font-size: 1.5rem !important;
+        text-align: left;
+    }
+
+    .main-nav {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 0.4rem !important;
+        width: 100% !important;
+    }
+
+    .main-nav a {
+        margin: 0 !important;
+        font-size: 0.75rem !important;
+        padding: 0.4rem 0.7rem !important;
+        white-space: nowrap;
+    }
+
+    .main-nav .btn {
+        padding: 0.4rem 0.7rem !important;
+        margin: 0 !important;
+        font-size: 0.75rem !important;
+    }
+
+    /* Hero Sections */
+    .hero-v2,
+    .hero-calc {
+        height: auto !important;
+        min-height: 100vh;
+        padding: 80px 15px 40px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .hero-text,
+    .hero-content-calc {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .hero-text h1,
+    .hero-content-calc h1 {
+        font-size: 1.8rem !important;
+        line-height: 1.3;
+        word-wrap: break-word;
+        hyphens: auto;
+    }
+
+    .hero-text p,
+    .hero-content-calc p {
+        font-size: 1rem !important;
+        line-height: 1.6;
+    }
+
+    .hero-features,
+    .hero-buttons {
+        flex-direction: column !important;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .feature-card {
+        max-width: 100% !important;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .feature-grid {
+        flex-direction: column !important;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .feature-item {
+        max-width: 100% !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Containers */
+    .container,
+    .container-calc {
+        padding: 1.5rem 1rem !important;
+        margin: 2rem auto !important;
+        max-width: 95% !important;
+        width: 95%;
+        box-sizing: border-box;
+    }
+
+    .container h2,
+    .container-calc h2 {
+        font-size: 1.6rem !important;
+        word-wrap: break-word;
+    }
+
+    /* Forms */
+    form {
+        gap: 1.2rem !important;
+        width: 100%;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+        padding: 0.65rem !important;
+        font-size: 0.95rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    fieldset {
+        padding: 1rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    button,
+    button.btn,
+    .btn {
+        padding: 0.7rem 1.5rem !important;
+        font-size: 0.95rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Calculator & Results */
+    .calculator-box {
+        max-width: 100% !important;
+        padding: 20px !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .resultBox,
+    .result-section {
+        padding: 1.5rem !important;
+        grid-template-columns: 1fr !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .resultAndAvatar {
+        flex-direction: column !important;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .avatarArea {
+        width: 100% !important;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    /* Authentication Pages */
+    .auth-box {
+        padding: 30px 20px !important;
+        max-width: 90% !important;
+        width: 90%;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .auth-box h1 {
+        font-size: 1.6em !important;
+    }
+
+    /* Galleries */
+    .imageGallery,
+    .body-shape-gallery,
+    .outfit-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+        gap: 1.5rem !important;
+        width: 100%;
+        padding: 0;
+    }
+
+    .imageGallery img,
+    .shape-image img,
+    .outfit-card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .imageGallery img {
+        height: 250px !important;
+    }
+
+    .shape-image {
+        height: 250px !important;
+        width: 100%;
+    }
+
+    .outfit-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .outfit-card img {
+        height: 300px !important;
+        width: 100%;
+    }
+
+    .gallery-section,
+    .outfit-gallery-section {
+        padding: 2rem 1rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .gallery-section h3,
+    .outfit-gallery-section h3 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Dashboard */
+    .dashboard-sidebar {
+        width: 100% !important;
+        position: relative !important;
+    }
+
+    .dashboard-content {
+        margin-left: 0 !important;
+        padding: 1rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dashboard-header {
+        flex-direction: column !important;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+        width: 100%;
+    }
+
+    /* Cards */
+    .card,
+    .profile-card {
+        padding: 1.5rem !important;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Tables */
+    table {
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+    }
+
+    /* Prevent overflow */
+    pre,
+    code {
+        overflow-x: auto;
+        max-width: 100%;
+    }
+}
+
+/* Mobile Phones (600px and below) */
+@media (max-width: 600px) {
+    body {
+        font-size: 13px;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* Containers with proper margins */
+    .container,
+    .container-calc {
+        padding: 1rem 0.8rem !important;
+        margin: 1.5rem auto !important;
+        max-width: 95% !important;
+        width: 95%;
+    }
+
+    .container h1,
+    header h1 {
+        font-size: 1.3em !important;
+        padding: 0 0.5rem;
+    }
+
+    .container h2,
+    .container-calc h2 {
+        font-size: 1.4rem !important;
+        padding: 0 0.5rem;
+    }
+
+    /* Header & Navigation */
+    .main-header {
+        padding: 0.8rem !important;
+        width: 100%;
+    }
+
+    .main-header .logo,
+    .logo {
+        font-size: 1.3rem !important;
+    }
+
+    .main-nav {
+        gap: 0.3rem !important;
+        padding: 0;
+    }
+
+    .main-nav a {
+        font-size: 0.7rem !important;
+        padding: 0.35rem 0.6rem !important;
+    }
+
+    .main-nav .btn {
+        padding: 0.35rem 0.6rem !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Hero Sections with padding */
+    .hero-v2,
+    .hero-calc {
+        padding: 100px 10px 30px !important;
+        width: 100%;
+    }
+
+    .hero-text,
+    .hero-content-calc {
+        padding: 0 5px;
+    }
+
+    .hero-text h1,
+    .hero-content-calc h1 {
+        font-size: 1.5rem !important;
+        margin-bottom: 15px;
+        padding: 0 10px;
+    }
+
+    .hero-text p,
+    .hero-content-calc p {
+        font-size: 0.9rem !important;
+        margin-bottom: 15px;
+        padding: 0 10px;
+    }
+
+    .btn-large {
+        font-size: 0.9rem !important;
+        padding: 12px 20px !important;
+        width: auto;
+        max-width: 90%;
+    }
+
+    .hero-subtext {
+        font-size: 0.85em !important;
+        padding: 0 10px;
+    }
+
+    .feature-card {
+        padding: 15px !important;
+        margin: 0 5px;
+        width: calc(100% - 10px);
+    }
+
+    .feature-card .icon {
+        font-size: 2.5em !important;
+    }
+
+    .feature-card h3 {
+        font-size: 1.1em !important;
+    }
+
+    .feature-card p {
+        font-size: 0.9em !important;
+    }
+
+    /* Forms */
+    .calculator-box {
+        padding: 15px !important;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .calculator-box h2 {
+        font-size: 1.3em !important;
+    }
+
+    .calculator-box label {
+        font-size: 0.9em !important;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+        padding: 0.6rem !important;
+        font-size: 0.9rem !important;
+        width: 100%;
+    }
+
+    fieldset {
+        padding: 0.8rem !important;
+        margin: 0;
+        width: 100%;
+    }
+
+    legend {
+        font-size: 0.95rem !important;
+        padding: 0 0.5rem !important;
+    }
+
+    button,
+    button.btn,
+    .btn,
+    .calculator-box button {
+        padding: 0.65rem 1.2rem !important;
+        font-size: 0.9rem !important;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    /* Results */
+    .resultBox,
+    .result-section {
+        padding: 1.2rem !important;
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    .resultBox h2,
+    .result-section h3 {
+        font-size: 1.2em !important;
+    }
+
+    .resultBox h3 {
+        font-size: 1.1em !important;
+    }
+
+    /* Authentication */
+    .auth-box {
+        padding: 25px 15px !important;
+        max-width: 95% !important;
+        width: 95%;
+        margin: 0 auto;
+    }
+
+    .auth-box h1 {
+        font-size: 1.4em !important;
+        margin-bottom: 8px;
+    }
+
+    .auth-box p {
+        font-size: 0.9em !important;
+        margin-bottom: 20px;
+    }
+
+    .auth-box input {
+        padding: 10px !important;
+        font-size: 0.9em !important;
+        width: 100%;
+    }
+
+    .auth-box .btn {
+        padding: 10px !important;
+        font-size: 0.95em !important;
+        width: 100%;
+    }
+
+    /* Galleries - single column */
+    .imageGallery,
+    .body-shape-gallery,
+    .outfit-gallery {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+        width: 100%;
+        padding: 0 0.5rem;
+    }
+
+    .imageGallery img {
+        height: auto !important;
+        min-height: 200px;
+        max-height: 300px;
+        width: 100%;
+    }
+
+    .shape-card {
+        padding: 1rem !important;
+        width: 100%;
+        margin: 0;
+    }
+
+    .shape-card h4 {
+        font-size: 1rem !important;
+    }
+
+    .shape-card p {
+        font-size: 0.85rem !important;
+    }
+
+    .shape-image {
+        height: 220px !important;
+        width: 100%;
+    }
+
+    .outfit-card {
+        width: 100%;
+        margin: 0;
+    }
+
+    .outfit-card img {
+        height: 250px !important;
+        width: 100%;
+    }
+
+    .outfit-card h4 {
+        font-size: 1rem !important;
+        padding: 0.8rem;
+    }
+
+    .outfit-card p {
+        font-size: 0.85rem !important;
+        padding: 0 0.8rem 0.8rem !important;
+    }
+
+    .gallery-section,
+    .outfit-gallery-section {
+        padding: 1.5rem 0.8rem !important;
+        width: 100%;
+    }
+
+    .gallery-section h3,
+    .outfit-gallery-section h3 {
+        font-size: 1.3rem !important;
+    }
+
+    .mediaLinks {
+        padding: 1.2rem 0.8rem !important;
+        width: 100%;
+    }
+
+    .mediaLinks h3 {
+        font-size: 1.2rem !important;
+    }
+
+    .mediaLinks label,
+    .mediaLinks input {
+        width: 100%;
+    }
+
+    /* Feature Boxes */
+    #feature-quiz,
+    #feature-recommendations,
+    #feature-media,
+    #feature-account {
+        padding: 14px !important;
+        margin-bottom: 12px;
+        width: 100%;
+    }
+
+    .section-header h2 {
+        font-size: 1.5em !important;
+    }
+
+    /* Footer */
+    footer {
+        padding: 12px !important;
+        font-size: 0.85em !important;
+        width: 100%;
+    }
+
+    /* Dashboard */
+    .dashboard-content {
+        padding: 0.8rem !important;
+        width: 100%;
+    }
+
+    .card {
+        padding: 1rem !important;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    /* Tables */
+    table {
+        font-size: 0.85rem !important;
+        width: 100%;
+        display: block;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 0.5rem !important;
+        word-wrap: break-word;
+    }
+
+    /* Prevent horizontal scroll */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    iframe,
+    video {
+        max-width: 100%;
+    }
+}
+
+/* Small Mobile Phones (480px and below) */
+@media (max-width: 480px) {
+    body {
+        font-size: 12px;
+    }
+
+    /* Navigation */
+    .main-header {
+        padding: 0.6rem !important;
+    }
+
+    .main-header .logo,
+    .logo {
+        font-size: 1.2rem !important;
+    }
+
+    .main-nav {
+        flex-direction: column !important;
+        gap: 0.3rem !important;
+        width: 100% !important;
+    }
+
+    .main-nav a,
+    .main-nav .btn {
+        width: 100% !important;
+        min-width: 120px;
+        text-align: center !important;
+        padding: 0.5rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Hero */
+    .hero-text h1,
+    .hero-content-calc h1 {
+        font-size: 1.3rem !important;
+    }
+
+    .hero-text p,
+    .hero-content-calc p {
+        font-size: 0.85rem !important;
+    }
+
+    .btn-large {
+        font-size: 0.85rem !important;
+        padding: 10px 18px !important;
+    }
+
+    .feature-card {
+        padding: 12px !important;
+    }
+
+    /* Containers */
+    .container,
+    .container-calc {
+        margin: 1rem 0.3rem !important;
+        padding: 0.8rem !important;
+    }
+
+    .container h2,
+    .container-calc h2 {
+        font-size: 1.2rem !important;
+    }
+
+    /* Forms */
+    .calculator-box {
+        padding: 12px !important;
+    }
+
+    .calculator-box h2 {
+        font-size: 1.2em !important;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    select,
+    textarea {
+        padding: 0.5rem !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Results */
+    .resultBox h2,
+    .result-section h3 {
+        font-size: 1.1rem !important;
+    }
+
+    /* Authentication */
+    .auth-box {
+        padding: 20px 12px !important;
+    }
+
+    .auth-box h1 {
+        font-size: 1.3em !important;
+    }
+
+    /* Galleries */
+    .shape-image {
+        height: 180px !important;
+    }
+
+    .outfit-card img {
+        height: 200px !important;
+    }
+
+    .imageGallery img {
+        min-height: 180px !important;
+        max-height: 250px !important;
+    }
+
+    .shape-card h4,
+    .outfit-card h4 {
+        font-size: 0.95rem !important;
+    }
+
+    .shape-card p,
+    .outfit-card p {
+        font-size: 0.8rem !important;
+    }
+
+    .gallery-section h3,
+    .outfit-gallery-section h3 {
+        font-size: 1.1rem !important;
+    }
+
+    /* Dashboard */
+    .dashboard-content {
+        padding: 0.5rem !important;
+    }
+
+    /* Cards */
+    .card {
+        padding: 0.8rem !important;
+    }
+
+    /* Buttons */
+    button,
+    .btn {
+        font-size: 0.85rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+}
+
+/* Extra Small Devices (360px and below) */
+@media (max-width: 360px) {
+    body {
+        font-size: 11px;
+    }
+
+    .main-header .logo,
+    .logo {
+        font-size: 1.1rem !important;
+    }
+
+    .hero-text h1,
+    .hero-content-calc h1 {
+        font-size: 1.2rem !important;
+    }
+
+    .container,
+    .container-calc {
+        margin: 0.5rem 0.2rem !important;
+        padding: 0.6rem !important;
+    }
+
+    .shape-image {
+        height: 150px !important;
+    }
+
+    .outfit-card img {
+        height: 180px !important;
+    }
+}
+

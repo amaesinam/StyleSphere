@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Showcase - StyleSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/showcase.css">
+    <script defer src="../js/global-components.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Style Showcase</h1>
+        <p>Watch your body shape come to life with beautiful styling ideas</p>
+    </header>
+
+
+    <main class="container">
+        <section id="showcase-hero" class="showcase-hero">
+            <div class="showcase-info">
+                <h2 id="showcase-title">Your Body Shape Styles</h2>
+                <p id="showcase-description">High-resolution styling inspiration with different people and outfits</p>
+            </div>
+        </section>
+
+        <section id="showcase-container" class="showcase-section">
+            <div class="carousel-wrapper">
+                <button class="carousel-nav prev" id="prevBtn" aria-label="Previous">&#10094;</button>
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Images will be dynamically loaded here -->
+                    </div>
+                </div>
+                <button class="carousel-nav next" id="nextBtn" aria-label="Next">&#10095;</button>
+            </div>
+            <div class="carousel-controls">
+                <button class="play-btn" id="playBtn">▶ Auto Play</button>
+                <button class="pause-btn hidden" id="pauseBtn">⏸ Pause</button>
+                <div class="carousel-indicators" id="indicators"></div>
+            </div>
+        </section>
+
+        <section id="style-tips" class="style-tips">
+            <h3>Styling Tips for Your Shape</h3>
+            <div id="tips-content"></div>
+        </section>
+
+        <section class="hint-section">
+            <p class="hint">
+                If no images appear, please complete the <a href="body_calculator.html">Body Shape Calculator</a> first.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 StyleSphere. Every body is beautiful 💖</p>
+    </footer>
+
+    <script src="../js/showcase.js" defer></script>
+</body>
+</html>
+
+

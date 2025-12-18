@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Quiz - StyleSphere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css">
+    <link rel="stylesheet" href="../css/mobile-menu.css">
+    <script defer src="../js/global-components.js"></script>
+    <style>
+        /* Hero Section - Dreamy & Cute */
+        .hero-quiz {
+            background: linear-gradient(135deg, #ffeef8 0%, #e8d5ff 50%, #d4e7ff 100%);
+            padding: 3rem 2rem;
+            padding-top: 140px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-quiz::before {
+            content: '✨';
+            position: absolute;
+            top: 20%;
+            left: 15%;
+            font-size: 4rem;
+            opacity: 0.2;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .hero-quiz::after {
+            content: '💕';
+            position: absolute;
+            bottom: 20%;
+            right: 15%;
+            font-size: 4rem;
+            opacity: 0.2;
+            animation: twinkle 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.2; }
+            50% { transform: scale(1.2) rotate(10deg); opacity: 0.4; }
+        }
+
+        .hero-quiz h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6fa3 0%, #c084fc 50%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-quiz h1::before {
+            content: '🎭 ';
+        }
+
+        .hero-quiz h1::after {
+            content: ' ✨';
+        }
+
+        .hero-quiz p {
+            font-size: 1.2rem;
+            color: #a78bfa;
+            margin-bottom: 0;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Quiz Wrapper */
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #fef5fb 0%, #f0e7ff 50%, #e7f0ff 100%);
+            background-attachment: fixed;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .quiz-wrapper {
+            padding: 2rem;
+            min-height: auto;
+        }
+
+        .quiz-container {
+            max-width: 750px;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9ff 100%);
+            margin: 2rem auto;
+            padding: 3rem;
+            border-radius: 35px;
+            box-shadow: 0 20px 60px rgba(255, 111, 163, 0.2), 0 10px 30px rgba(167, 139, 250, 0.15);
+            border: 3px solid rgba(255, 111, 163, 0.1);
+            position: relative;
+        }
+
+        .quiz-container::before {
+            content: '💖';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .quiz-container h2 {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            margin-top: 0;
+            font-weight: 900;
+        }
+
+        .quiz-container h2::before {
+            content: '🌸 ';
+        }
+
+        .question {
+            margin: 2.5rem 0;
+            font-weight: 600;
+        }
+
+        .question p {
+            margin: 1rem 0 2rem 0;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .question p::before {
+            content: '💭 ';
+        }
+
+        label {
+            display: block;
+            background: linear-gradient(135deg, #fef9ff 0%, #f9f5ff 100%);
+            margin: 1rem 0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 18px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 3px solid #ffd6f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        label::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 111, 163, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        label:hover::before {
+            left: 100%;
+        }
+
+        label:hover {
+            background: linear-gradient(135deg, #fff0f8 0%, #f5f0ff 100%);
+            transform: translateX(10px) scale(1.02);
+            border-color: #ff6fa3;
+            box-shadow: 0 8px 25px rgba(255, 111, 163, 0.2);
+        }
+
+        input[type="radio"] {
+            margin-right: 1rem;
+            cursor: pointer;
+            accent-color: #ff6fa3;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Progress Bar - Super Cute */
+        .progress-container {
+            margin-bottom: 3rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-label h3 {
+            margin: 0;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .progress-label h3::before {
+            content: '🌟 ';
+        }
+
+        .progress-percentage {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 50%, #667eea 100%);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(255, 111, 163, 0.3);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            background: #ffd6f0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 3px 6px rgba(255, 111, 163, 0.1);
+            border: 2px solid rgba(255, 111, 163, 0.2);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6fa3 0%, #a78bfa 50%, #667eea 100%);
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px rgba(255, 111, 163, 0.5);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '✨';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            animation: sparkleMove 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkleMove {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.3); }
+        }
+
+        /* Question Display */
+        .questions-wrapper {
+            position: relative;
+        }
+
+        .question-slide {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .question-slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1.3rem;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 50%, #667eea 100%);
+            color: white;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 12px 35px rgba(255, 111, 163, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-submit:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 50px rgba(255, 111, 163, 0.5);
+        }
+
+        .btn-submit::after {
+            content: ' 💫';
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 1.3rem;
+            color: #6b46c1;
+            font-weight: 700;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fef5fb 0%, #f0e7ff 50%, #e7f0ff 100%);
+            border-radius: 25px;
+            border: 3px solid rgba(255, 111, 163, 0.3);
+            box-shadow: 0 12px 40px rgba(255, 111, 163, 0.2);
+            position: relative;
+        }
+
+        .result::before {
+            content: '🎉';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            background: white;
+            padding: 0 15px;
+            border-radius: 50%;
+        }
+
+        /* Personality Gallery - Adorable */
+        .personality-gallery {
+            margin-top: 3rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9ff 100%);
+            border-radius: 35px;
+            box-shadow: 0 15px 50px rgba(255, 111, 163, 0.15);
+            border: 3px solid rgba(255, 111, 163, 0.1);
+        }
+
+        .personality-gallery h3 {
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 0;
+            font-weight: 900;
+        }
+
+        .personality-gallery h3::before {
+            content: '✨ ';
+        }
+
+        .personality-gallery h3::after {
+            content: ' ✨';
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fff9fd 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 3px solid #ffd6f0;
+            cursor: pointer;
+            box-shadow: 0 10px 35px rgba(255, 111, 163, 0.12);
+            position: relative;
+        }
+
+        .gallery-item::before {
+            content: '💕';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 10;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+            animation: heartPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 60px rgba(255, 111, 163, 0.3);
+            border-color: #ff6fa3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item p {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6fa3 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            padding: 1.5rem;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-quiz h1 {
+                font-size: 1.8rem;
+            }
+
+            .quiz-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gallery-item img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .main-nav {
+                gap: 0.5rem;
+            }
+
+            .main-nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-quiz h1 {
+                font-size: 1.5rem;
+            }
+
+            .quiz-container {
+                margin: 1rem 0.5rem;
+                padding: 1.2rem;
+            }
+
+            .question p {
+                font-size: 0.95rem;
+            }
+
+            label {
+                padding: 0.7rem 0.9rem;
+                font-size: 0.95rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+
+            .gallery-item h4 {
+                font-size: 0.9rem;
+            }
+
+            .gallery-item p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script src="../js/mobile-menu.js"></script>
+    <header class="main-header">
+        <div class="logo">StyleSphere</div>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="body_calculator.html">Calculator</a>
+            <a href="personality_quiz.html">Quiz</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="style_showcase.html">Style Showcase</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" class="btn btn-primary">Login</a>
+            <a href="signup.html" class="btn btn-secondary">Sign up</a>
+        </nav>
+    </header>
+
+    <section class="hero-quiz">
+        <h1>✨ Find Your Style Personality ✨</h1>
+        <p>Answer a few quick questions to discover your unique style type</p>
+    </section>
+
+    <div class="quiz-wrapper">
+        <div class="quiz-container">
+            <h2>Style Personality Quiz</h2>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-label">
+                    <h3>Your Progress</h3>
+                    <span class="progress-percentage"><span id="progressPercent">0</span>%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <form id="styleQuiz">
+                <div class="questions-wrapper" id="questionsWrapper">
+                    <div class="question-slide active">
+                        <div class="question">
+                            <p>1. The Comfort vs. Structure Test<br>When choosing an outfit, which statement is most true about your priority?</p>
+                            <label><input type="radio" name="q1" value="A" onchange="handleAnswer(1)"> A) I need my clothes to feel soft, unrestrictive, and prioritize ease of movement.</label>
+                            <label><input type="radio" name="q1" value="B" onchange="handleAnswer(1)"> B) I want my clothes to look polished, structured, and hold a flattering shape.</label>
+                            <label><input type="radio" name="q1" value="C" onchange="handleAnswer(1)"> C) I look for unique cuts or fabrics that create an interesting and memorable silhouette.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>2. The Weekend Uniform (Relaxation Style)<br>What is your ideal uniform for a relaxed weekend or casual outing?</p>
+                            <label><input type="radio" name="q2" value="A" onchange="handleAnswer(2)"> A) High-quality denim, soft knitwear, or comfortable athleisure pieces.</label>
+                            <label><input type="radio" name="q2" value="B" onchange="handleAnswer(2)"> B) Tailored trousers, a simple blouse, and a chic jacket or trench coat.</label>
+                            <label><input type="radio" name="q2" value="C" onchange="handleAnswer(2)"> C) A dramatic jacket, unexpected layers, or a vintage statement piece.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>3. The Color & Pattern Rule (Visual Preference)<br>How do you typically use colors and patterns in your style?</p>
+                            <label><input type="radio" name="q3" value="A" onchange="handleAnswer(3)"> A) Mostly solid, muted colors (grays, blues, khakis) or simple stripes.</label>
+                            <label><input type="radio" name="q3" value="B" onchange="handleAnswer(3)"> B) Solid, rich neutrals or classic patterns like subtle plaid, houndstooth, or fine pinstripes.</label>
+                            <label><input type="radio" name="q3" value="C" onchange="handleAnswer(3)"> C) Bright, contrasting colors, large geometric prints, or bold graphic designs.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>4. The Fabric Feel (Texture Choice)<br>If you could only wear one type of fabric, which would you choose?</p>
+                            <label><input type="radio" name="q4" value="A" onchange="handleAnswer(4)"> A) Cotton, linen, and soft knits—anything that feels natural and breathable.</label>
+                            <label><input type="radio" name="q4" value="B" onchange="handleAnswer(4)"> B) Wool, silk, and structured blends—fabrics that drape cleanly and look expensive.</label>
+                            <label><input type="radio" name="q4" value="C" onchange="handleAnswer(4)"> C) Faux leather, velvet, or unique textures like patent or metallic finishes.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>5. The Jewelry Factor (Accessory Priority)<br>What role do accessories (jewelry, scarves, bags) play in your finished look?</p>
+                            <label><input type="radio" name="q5" value="A" onchange="handleAnswer(5)"> A) They are functional and simple (e.g., a practical crossbody bag or a basic watch).</label>
+                            <label><input type="radio" name="q5" value="B" onchange="handleAnswer(5)"> B) They are foundational—classic pearls, a sophisticated leather handbag, or a timeless gold bracelet.</label>
+                            <label><input type="radio" name="q5" value="C" onchange="handleAnswer(5)"> C) They are the main event—statement necklaces, unique earrings, or an unconventional clutch.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>6. The Trend Adoption (New vs. Old)<br>When a new fashion trend emerges, what is your typical response?</p>
+                            <label><input type="radio" name="q6" value="A" onchange="handleAnswer(6)"> A) I only try it if it happens to overlap with my pre-existing comfortable style.</label>
+                            <label><input type="radio" name="q6" value="B" onchange="handleAnswer(6)"> B) I ignore it. I prefer to invest in timeless pieces that never go out of style.</label>
+                            <label><input type="radio" name="q6" value="C" onchange="handleAnswer(6)"> C) I'm eager to try it out immediately, especially if it's eye-catching or unique.</label>
+                        </div>
+                    </div>
+
+                    <div class="question-slide">
+                        <div class="question">
+                            <p>7. The Finishing Touch (Presentation Effort)<br>How much time and effort do you usually spend on your final presentation (hair, makeup, ironing)?</p>
+                            <label><input type="radio" name="q7" value="A" onchange="handleAnswer(7)"> A) Minimal effort; I prefer a quick, natural, and low-maintenance look.</label>
+                            <label><input type="radio" name="q7" value="B" onchange="handleAnswer(7)"> B) Moderate effort; I ensure everything is neat, ironed, and my hair/makeup is polished.</label>
+                            <label><input type="radio" name="q7" value="C" onchange="handleAnswer(7)"> C) High effort; I enjoy experimenting with styling techniques and complex looks.</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="result" id="result"></div>
+
+            <div class="personality-gallery" id="personalityGallery" style="display:none;">
+                <h3>Your Style Personality Gallery</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/220x280/ff6fa3/ffffff?text=Style+1" alt="Style Example 1">
+                        <p>Complementary Style 1</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/220x280/667eea/ffffff?text=Style+2" alt="Style Example 2">
+                        <p>Complementary Style 2</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/220x280/1a237e/ffffff?text=Style+3" alt="Style Example 3">
+                        <p>Complementary Style 3</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/220x280/f06292/ffffff?text=Style+4" alt="Style Example 4">
+                        <p>Complementary Style 4</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 StyleSphere. Every body is beautiful 💖</p>
+    </footer>
+
+    <script>
+        let currentQuestion = 0;
+        const totalQuestions = 5;
+        const answers = {};
+
+        function updateProgress() {
+            const percentage = ((currentQuestion) / totalQuestions) * 100;
+            document.getElementById('progressPercent').textContent = Math.round(percentage);
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        function showQuestion(questionIndex) {
+            const slides = document.querySelectorAll('.question-slide');
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === questionIndex) {
+                    slide.classList.add('active');
+                }
+            });
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleAnswer(questionNum) {
+            const formData = new FormData(document.getElementById('styleQuiz'));
+            const answer = formData.get('q' + questionNum);
+            
+            if (answer) {
+                answers['q' + questionNum] = answer;
+                
+                // Auto-advance to next question
+                if (questionNum < totalQuestions) {
+                    currentQuestion = questionNum;
+                    setTimeout(() => {
+                        showQuestion(questionNum);
+                    }, 500);
+                } else {
+                    // All questions answered, show results
+                    setTimeout(() => {
+                        getResults();
+                    }, 500);
+                }
+            }
+        }
+
+        function getResults() {
+            const result = document.getElementById("result");
+            
+            // Check if all questions answered
+            let answeredCount = 0;
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (answers['q' + i]) answeredCount++;
+            }
+
+            if (answeredCount < totalQuestions) {
+                result.textContent = "Please answer all questions 💡";
+                result.style.color = "#ff6fa3";
+                return;
+            }
+
+            // Hide question slides
+            document.getElementById('questionsWrapper').style.display = 'none';
+
+            // Calculate personality type
+            const counts = {};
+            Object.values(answers).forEach(val => counts[val] = (counts[val] || 0) + 1);
+            const top = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+
+            let message = "";
+            let emoji = "";
+            if (top === "Bold" || top === "Trendy" || top === "Confident") {
+                message = "You're a Bold Trendsetter! You love making a statement with fashion.";
+                emoji = "🔥";
+            } else if (top === "Neutral" || top === "Calm" || top === "Classic") {
+                message = "You're an Elegant Minimalist! You adore clean, timeless looks.";
+                emoji = "🌸";
+            } else {
+                message = "You're a Creative Free Spirit! Your style is expressive and unique.";
+                emoji = "🌿";
+            }
+
+            result.innerHTML = `<strong>${emoji} ${message}</strong>`;
+            result.style.color = "#222";
+
+            // Update progress to 100%
+            document.getElementById('progressPercent').textContent = '100';
+            document.getElementById('progressFill').style.width = '100%';
+
+            // Show personality gallery
+            document.getElementById('personalityGallery').style.display = 'block';
+
+            // Save to localStorage
+            try { localStorage.setItem('personality', top); }
+            catch (e) { console.warn('Could not save quiz result', e); }
+        }
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>
+
+

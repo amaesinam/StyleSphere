@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect - StyleSphere</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/connect.css">
+</head>
+<body>
+    <nav class="connect-nav">
+        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+        <h1>Connect</h1>
+    </nav>
+
+    <main class="connect-container">
+        <section class="connect-hero">
+            <h1>Connect with Style Experts</h1>
+            <p>Find local retailers, fashion designers, tailors, and influencers near you</p>
+        </section>
+
+        <div class="container">
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <h2>Find Experts Near You</h2>
+                <div class="filter-group">
+                    <input type="text" id="locationInput" placeholder="Enter your city or location">
+                    <select id="categorySelect">
+                        <option value="">Select Category</option>
+                        <option value="retailers">Retailers</option>
+                        <option value="designers">Fashion Designers</option>
+                        <option value="tailors">Tailors</option>
+                        <option value="influencers">Influencers</option>
+                    </select>
+                    <button class="btn btn-search">Search</button>
+                </div>
+            </section>
+
+            <!-- Featured Experts -->
+            <section class="featured-section">
+                <h2>Featured Experts</h2>
+
+                <!-- Retailers -->
+                <div class="category-group">
+                    <h3>🛍️ Fashion Retailers</h3>
+                    <p class="category-desc">Discover stylish boutiques and stores specializing in your body shape</p>
+                    <div class="experts-grid">
+                        <div class="expert-card">
+                            <div class="expert-image">👗</div>
+                            <h4>Chic Boutique</h4>
+                            <p class="specialty">Specializes in Pear & Apple shapes</p>
+                            <p class="location">📍 New York, NY</p>
+                            <div class="rating">⭐ 4.8/5 (150 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👠</div>
+                            <h4>StyleHub Fashion</h4>
+                            <p class="specialty">All body shapes welcome</p>
+                            <p class="location">📍 Los Angeles, CA</p>
+                            <div class="rating">⭐ 4.9/5 (200+ reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👗</div>
+                            <h4>Wardrobe Essentials</h4>
+                            <p class="specialty">Hourglass & Rectangle focus</p>
+                            <p class="location">📍 Chicago, IL</p>
+                            <div class="rating">⭐ 4.7/5 (120 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👜</div>
+                            <h4>Modern Fashion Co.</h4>
+                            <p class="specialty">Contemporary styles for all shapes</p>
+                            <p class="location">📍 Miami, FL</p>
+                            <div class="rating">⭐ 4.6/5 (180 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Designers -->
+                <div class="category-group">
+                    <h3>👗 Fashion Designers</h3>
+                    <p class="category-desc">Work with talented designers who create custom pieces for your body shape</p>
+                    <div class="experts-grid">
+                        <div class="expert-card">
+                            <div class="expert-image">🎨</div>
+                            <h4>Elena Design Studio</h4>
+                            <p class="specialty">Custom tailoring for Pear shapes</p>
+                            <p class="location">📍 Boston, MA</p>
+                            <div class="rating">⭐ 5.0/5 (89 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">✂️</div>
+                            <h4>Couture by Carmen</h4>
+                            <p class="specialty">Luxury custom designs</p>
+                            <p class="location">📍 San Francisco, CA</p>
+                            <div class="rating">⭐ 4.9/5 (110 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👗</div>
+                            <h4>Fit & Flow Designs</h4>
+                            <p class="specialty">Specialized in Hourglass silhouettes</p>
+                            <p class="location">📍 Seattle, WA</p>
+                            <div class="rating">⭐ 4.8/5 (95 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">🌟</div>
+                            <h4>Signature Fashion Lab</h4>
+                            <p class="specialty">Innovative designs for all shapes</p>
+                            <p class="location">📍 Austin, TX</p>
+                            <div class="rating">⭐ 4.7/5 (140 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tailors -->
+                <div class="category-group">
+                    <h3>🪡 Professional Tailors</h3>
+                    <p class="category-desc">Expert tailoring services to perfect the fit of any garment</p>
+                    <div class="experts-grid">
+                        <div class="expert-card">
+                            <div class="expert-image">🪡</div>
+                            <h4>Master Tailor David</h4>
+                            <p class="specialty">Expert alterations, 25+ years</p>
+                            <p class="location">📍 Denver, CO</p>
+                            <div class="rating">⭐ 5.0/5 (200+ reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">✨</div>
+                            <h4>Perfect Fit Tailoring</h4>
+                            <p class="specialty">Specializes in dress alterations</p>
+                            <p class="location">📍 Portland, OR</p>
+                            <div class="rating">⭐ 4.9/5 (175 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👔</div>
+                            <h4>Elite Alterations</h4>
+                            <p class="specialty">Professional and bridal tailoring</p>
+                            <p class="location">📍 Philadelphia, PA</p>
+                            <div class="rating">⭐ 4.8/5 (160 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">🎯</div>
+                            <h4>Precision Tailors</h4>
+                            <p class="specialty">Custom fit guaranteed</p>
+                            <p class="location">📍 San Diego, CA</p>
+                            <div class="rating">⭐ 4.7/5 (145 reviews)</div>
+                            <button class="btn btn-contact">Get Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Influencers -->
+                <div class="category-group">
+                    <h3>⭐ Style Influencers</h3>
+                    <p class="category-desc">Get inspired by fashion influencers who share your body shape</p>
+                    <div class="experts-grid">
+                        <div class="expert-card">
+                            <div class="expert-image">👩‍🦰</div>
+                            <h4>@StyleWithSarah</h4>
+                            <p class="specialty">Pear shape styling expert</p>
+                            <p class="location">📍 Instagram - 150K followers</p>
+                            <div class="rating">⭐ Fashion & Lifestyle</div>
+                            <button class="btn btn-contact">Follow</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👩‍🦱</div>
+                            <h4>@HourglassHabits</h4>
+                            <p class="specialty">Hourglass figure styling</p>
+                            <p class="location">📍 Instagram - 200K followers</p>
+                            <div class="rating">⭐ Style & Confidence</div>
+                            <button class="btn btn-contact">Follow</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👩‍🦳</div>
+                            <h4>@FashionForAll</h4>
+                            <p class="specialty">Inclusive fashion for all shapes</p>
+                            <p class="location">📍 Instagram - 300K followers</p>
+                            <div class="rating">⭐ Body Positivity</div>
+                            <button class="btn btn-contact">Follow</button>
+                        </div>
+
+                        <div class="expert-card">
+                            <div class="expert-image">👱‍♀️</div>
+                            <h4>@ChicAndConfident</h4>
+                            <p class="specialty">Apple & Rectangle shapes</p>
+                            <p class="location">📍 Instagram - 180K followers</p>
+                            <div class="rating">⭐ Style Tips Daily</div>
+                            <button class="btn btn-contact">Follow</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-connect">
+                <h2>Want to be Listed?</h2>
+                <p>Are you a fashion expert, designer, or influencer? Join our StyleSphere network!</p>
+                <a href="#" class="btn btn-primary btn-large">Apply Now</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="connect-footer">
+        <p>&copy; 2025 StyleSphere. Every body is beautiful 💖</p>
+    </footer>
+
+    <script src="../js/connect.js" defer></script>
+</body>
+</html>
+
+

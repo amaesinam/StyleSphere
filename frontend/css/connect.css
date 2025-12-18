@@ -1,0 +1,669 @@
+/* Connect Page Styling */
+:root {
+    --primary: #ff6fa3;
+    --secondary: #1a237e;
+    --accent: #667eea;
+    --light: #f0f0f0;
+    --white: #ffffff;
+    --dark: #333333;
+    --success: #4caf50;
+    --info: #2196f3;
+    --warning: #ff9800;
+    --danger: #f44336;
+}
+
+/* Navigation */
+.connect-nav {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.15);
+}
+
+.connect-nav h1 {
+    color: var(--white);
+    font-size: 2rem;
+    margin: 0;
+    flex: 1;
+}
+
+.back-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.back-link:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-5px);
+}
+
+/* Hero Section */
+.connect-hero {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(255, 111, 163, 0.1) 100%);
+    padding: 4rem 2rem;
+    text-align: center;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+}
+
+.connect-hero h1 {
+    font-size: 3rem;
+    color: var(--secondary);
+    margin: 0 0 1rem 0;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.connect-hero p {
+    font-size: 1.3rem;
+    color: #666;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Filter Section */
+.filter-section {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: linear-gradient(135deg, #f8f9ff 0%, #fff5f8 100%);
+    border-radius: 16px;
+    border: 2px solid rgba(102, 126, 234, 0.1);
+}
+
+.filter-section h2 {
+    color: var(--secondary);
+    margin-top: 0;
+    font-size: 1.8rem;
+}
+
+.filter-group {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 0.8rem 1.2rem;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 111, 163, 0.1);
+}
+
+.btn-search {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    min-width: 150px;
+}
+
+.btn-search:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+/* Featured Section */
+.featured-section {
+    margin: 3rem 0;
+}
+
+.featured-section > h2 {
+    font-size: 2.2rem;
+    color: var(--secondary);
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Category Groups */
+.category-group {
+    margin-bottom: 4rem;
+}
+
+.category-group h3 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.category-desc {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Experts Grid */
+.experts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Expert Card */
+.expert-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.expert-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.2);
+    border-top-color: var(--accent);
+}
+
+.expert-image {
+    font-size: 4rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(255, 111, 163, 0.1) 100%);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.expert-card h4 {
+    font-size: 1.4rem;
+    color: var(--secondary);
+    margin: 1.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.specialty {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0.5rem 1.5rem;
+}
+
+.location {
+    color: #999;
+    font-size: 0.9rem;
+    margin: 0.5rem 1.5rem;
+}
+
+.rating {
+    color: var(--warning);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0.5rem 1.5rem;
+}
+
+.expert-card .btn {
+    margin: 1rem 1.5rem 1.5rem 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-contact {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color: var(--white);
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+}
+
+.btn-contact:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* CTA Section */
+.cta-connect {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    padding: 3rem 2rem;
+    border-radius: 16px;
+    text-align: center;
+    color: var(--white);
+    margin: 4rem 0;
+}
+
+.cta-connect h2 {
+    font-size: 2rem;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.cta-connect p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.cta-connect .btn-large {
+    background: var(--white);
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.cta-connect .btn-large:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer */
+.connect-footer {
+    background: var(--secondary);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+}
+
+.connect-footer p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+/* Responsive Design */
+
+/* Tablet (1024px and below) */
+@media (max-width: 1024px) {
+    .connect-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .experts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .filter-section {
+        padding: 1.5rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+    }
+}
+
+/* Mobile Tablets (768px and below) */
+@media (max-width: 768px) {
+    .connect-nav {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .connect-nav h1 {
+        font-size: 1.4rem;
+    }
+
+    .back-link {
+        width: 100%;
+        text-align: center;
+        padding: 0.6rem 1rem;
+        font-size: 0.95rem;
+    }
+
+    .back-link:hover {
+        transform: translateX(-2px);
+    }
+
+    .connect-hero {
+        padding: 2rem 1.5rem;
+    }
+
+    .connect-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .connect-hero p {
+        font-size: 1rem;
+    }
+
+    .filter-section {
+        padding: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .filter-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .filter-group input,
+    .filter-group select,
+    .btn-search {
+        width: 100%;
+        min-width: unset;
+        padding: 0.7rem 1rem;
+    }
+
+    .experts-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .container {
+        padding: 1.25rem;
+    }
+
+    .featured-section > h2 {
+        font-size: 1.8rem;
+    }
+
+    .category-group {
+        margin-bottom: 2.5rem;
+    }
+
+    .category-group h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .category-desc {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .expert-card {
+        border-radius: 10px;
+    }
+
+    .expert-image {
+        font-size: 3.5rem;
+        min-height: 140px;
+    }
+
+    .expert-card h4 {
+        font-size: 1.1rem;
+        margin: 1.2rem 1.25rem 0.4rem 1.25rem;
+    }
+
+    .specialty,
+    .location,
+    .rating {
+        margin: 0.4rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .expert-card .btn {
+        margin: 1rem 1.25rem 1.25rem 1.25rem;
+        padding: 0.7rem 1.5rem;
+    }
+
+    .cta-connect {
+        padding: 2rem 1.5rem;
+        margin: 3rem 0;
+    }
+
+    .cta-connect h2 {
+        font-size: 1.5rem;
+    }
+
+    .cta-connect p {
+        font-size: 0.95rem;
+    }
+
+    .cta-connect .btn-large {
+        padding: 0.9rem 2rem;
+        font-size: 1rem;
+    }
+
+    .connect-footer {
+        padding: 1.5rem;
+    }
+
+    .connect-footer p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Mobile Phones (480px and below) */
+@media (max-width: 480px) {
+    .connect-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .connect-nav h1 {
+        font-size: 1.2rem;
+    }
+
+    .back-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .connect-hero {
+        padding: 1.5rem 1rem;
+    }
+
+    .connect-hero h1 {
+        font-size: 1.4rem;
+        line-height: 1.3;
+    }
+
+    .connect-hero p {
+        font-size: 0.85rem;
+    }
+
+    .filter-section {
+        padding: 1.25rem;
+        margin: 1.5rem 0;
+    }
+
+    .filter-section h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-group {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .filter-group input,
+    .filter-group select {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-search {
+        padding: 0.65rem 1rem;
+        font-size: 0.85rem;
+    }
+
+    .container {
+        padding: 0.75rem;
+    }
+
+    .featured-section > h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.25rem;
+        text-align: center;
+    }
+
+    .category-group {
+        margin-bottom: 1.75rem;
+    }
+
+    .category-group h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .category-desc {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .experts-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .expert-card {
+        border-radius: 8px;
+        border-top: 3px solid var(--primary);
+    }
+
+    .expert-image {
+        font-size: 2.8rem;
+        min-height: 110px;
+    }
+
+    .expert-card h4 {
+        font-size: 0.95rem;
+        margin: 0.9rem 1rem 0.3rem 1rem;
+    }
+
+    .specialty {
+        font-size: 0.8rem;
+        margin: 0.25rem 1rem;
+    }
+
+    .location {
+        font-size: 0.75rem;
+        margin: 0.25rem 1rem;
+    }
+
+    .rating {
+        font-size: 0.8rem;
+        margin: 0.25rem 1rem;
+    }
+
+    .expert-card .btn {
+        margin: 0.75rem 1rem 1rem 1rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+
+    .cta-connect {
+        padding: 1.5rem 1rem;
+        margin: 2rem 0;
+    }
+
+    .cta-connect h2 {
+        font-size: 1.2rem;
+    }
+
+    .cta-connect p {
+        font-size: 0.85rem;
+    }
+
+    .cta-connect .btn-large {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .connect-footer {
+        padding: 1rem;
+        margin-top: 2rem;
+    }
+
+    .connect-footer p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Loading & Animation States */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.expert-card {
+    animation: slideInUp 0.5s ease forwards;
+}
+
+.expert-card:nth-child(1) { animation-delay: 0.1s; }
+.expert-card:nth-child(2) { animation-delay: 0.2s; }
+.expert-card:nth-child(3) { animation-delay: 0.3s; }
+.expert-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mt-3 {
+    margin-top: 3rem;
+}
+
+.mb-3 {
+    margin-bottom: 3rem;
+}
+
